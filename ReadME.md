@@ -177,6 +177,8 @@ Todo o pipeline ETL foi implementado em um único notebook: [MVP_EngDados.ipynb]
 
 Todas as tabelas foram persistidas como tabelas Delta no Databricks (Unity Catalog), evidenciadas pela execução bem-sucedida das células e pela consulta ao `information_schema`.
 
+![image_1790223646263.png](./img/image_1790223646263.png "image_1790223646263.png")
+
 # Etapa 4.5
 
 ## Qualidade de Dados
