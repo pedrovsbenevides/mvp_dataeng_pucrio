@@ -37,7 +37,7 @@ As fontes de dados utilizadas são:
 
 ## Estrutura dos Dados Brutos (Camada Bronze)
 
-A camada bronze contém 6 tabelas no schema `fiis_project.bronze`, que armazenam os dados brutos conforme extraídos das fontes originais, com mínimo tratamento. Para correlacionar os 3 arquivos obtidos da CVM se fez necessário adicionar uma coluna nessa etapa com a numeração da linha de cada registro da fonte.
+A camada bronze contém 6 tabelas no schema `fiis_project.bronze`, que armazenam os dados brutos conforme extraídos das fontes originais, com mínimo tratamento. Para correlacionar os 3 arquivos obtidos da CVM, fez-se necessário adicionar uma coluna nessa etapa com a numeração da linha de cada registro da fonte.
 
 ### 1. `bcdata_sgs_1178` (Banco Central — Série Selic)
 
@@ -57,7 +57,7 @@ Tabela com dados mensais relacionados à variação percentual do IPCA (série 4
 
 ### 3. `b3_instrumentsconsolidatedfile` (B3 — Instrumentos Consolidados)
 
-Tabela contem as informações de instrumento financeiro dos ativos negociados na B3. Será utilizada para identificar os FIIs atualmente negociados na bolsa. Contém 30 colunas.
+Tabela contém as informações de instrumento financeiro dos ativos negociados na B3. Será utilizada para identificar os FIIs atualmente negociados na bolsa. Contém 30 colunas.
 
 > Catálogo completo (colunas, tipos e descrições) disponível no notebook [MVP_EngDados.ipynb](./MVP_EngDados.ipynb), seção **3.2.2.1.1 Catálogo da Bolsa do Brasil - B3**.
 
@@ -95,7 +95,7 @@ A carga dos dados foi realizada inteiramente no notebook [MVP_EngDados.ipynb](./
 
 ![image_1790126411939.png](./img/image_1790126411939.png "image_1790126411939.png")
 
-* **B3 (Bolsa do Brasil)** — Seção **3.2.2.1**: Para obtenção do endpoint, foi realizado uma inspeção na página de download do arquivo para obtenção não só da URL de requisição do download mas também do formato em que os parâmetros de pesquisa são passados, uma vez que não se é disponibilizado diretamente uma API para essa consulta.
+* **B3 (Bolsa do Brasil)** — Seção **3.2.2.1**: Para obtenção do endpoint, foi realizada uma inspeção na página de download do arquivo para obtenção não só da URL de requisição do download, mas também do formato em que os parâmetros de pesquisa são passados, uma vez que não é disponibilizada diretamente uma API para essa consulta.
 
 ![image_1788488270357.png](./img/image_1788488270357.png "image_1788488270357.png")
 
@@ -113,7 +113,7 @@ Assim, foi possível replicar a requisição no notebook. O arquivo é baixado d
 
 A modelagem segue uma arquitetura de três camadas (medalhão) no catálogo `fiis_project`:
 
-* **Camada Bronze** — Seções **3.2.1** a **3.2.3**: 6 tabelas com dados brutos conforme extraídos das fontes e com mínimo tratamento, alguns arquivos em sua coversão para o formato dataframe precisaram de uma definição de tipo mais explicíta para algumas colunas (como CNPJ) para contornar erros na inferência de tipo. O catálogo completo de cada tabela está documentado no notebook [MVP_EngDados.ipynb](./MVP_EngDados.ipynb), nas subseções de catálogo de cada fonte.
+* **Camada Bronze** — Seções **3.2.1** a **3.2.3**: 6 tabelas com dados brutos conforme extraídos das fontes e com mínimo tratamento, alguns arquivos em sua conversão para o formato dataframe precisaram de uma definição de tipo mais explícita para algumas colunas (como CNPJ) para contornar erros na inferência de tipo. O catálogo completo de cada tabela está documentado no notebook [MVP_EngDados.ipynb](./MVP_EngDados.ipynb), nas subseções de catálogo de cada fonte.
 
 ![image_1790122654857.png](./img/image_1790122654857.png "image_1790122654857.png")
 
@@ -208,7 +208,7 @@ As análises foram conduzidas na Seção **4.3** do notebook [MVP_EngDados.ipynb
 
 ### 1. _O mercado de FIIs é mais afetado pela SELIC ou pelo IPCA?_ (Seção **4.3.1**)
 
-Foi identificado que a Selic afeta mais o mercado do que o IPCA. A correlação desses indicadores macroecnômicos com o DY (dividend yield) foi irrisória, contudo a correlação da Selic com o patrimônio líquido total se mostrou positiva (0,20), enquanto a do IPCA negativa (-0,17). Ambas demonstraram pouco impacto no curto prazo mas com coerência: juros mais altos estão associados a um mercado maior (provavelmente pela atração de FIIs de renda fixa), enquanto inflação mais alta está associada a um mercado menor (a inflação corroi o valor real dos fluxos de renda dos fundos imobiliários, reduzindo seu valor de mercado) e o DY é determinado principalmente pelos rendimentos distribuídos pelos fundos, que não se ajustam imediatamente a variações de juros ou inflação.
+Foi identificado que a Selic afeta mais o mercado do que o IPCA. A correlação desses indicadores macroeconômicos com o DY (dividend yield) foi irrisória, contudo a correlação da Selic com o patrimônio líquido total se mostrou positiva (0,20), enquanto a do IPCA negativa (-0,17). Ambas demonstraram pouco impacto no curto prazo mas com coerência: juros mais altos estão associados a um mercado maior (provavelmente pela atração de FIIs de renda fixa), enquanto inflação mais alta está associada a um mercado menor (a inflação corroi o valor real dos fluxos de renda dos fundos imobiliários, reduzindo seu valor de mercado) e o DY é determinado principalmente pelos rendimentos distribuídos pelos fundos, que não se ajustam imediatamente a variações de juros ou inflação.
 
 ![image_1790213110715.png](./img/image_1790213110715.png "image_1790213110715.png")
 
@@ -226,9 +226,9 @@ Os segmentos que mais atraem investidores nesse cenário são Híbrido (+340.706
 
 ### 4. _Quais fundos cresceram mais nos últimos 12 meses? Existe alguma relação com a tendência da SELIC ou do IPCA?_ (Seção **4.3.4**)
 
-A consulta realizada focou no Top10 FIIs com base no crescimento percentual do patrimônio líquido dos últimos 12 meses. Os fundos que mais cresceram em patrimônio foram BTML11 (+14,53%), ATCR11 (+9,76%) e RBOP11 (+6,91%), respectivamente dos segmentos de Shoppings, Multicategoria e Outros. 
+A consulta realizada focou no Top 10 FIIs com base no crescimento percentual do patrimônio líquido dos últimos 12 meses. Os fundos que mais cresceram em patrimônio foram BTML11 (+14,53%), ATCR11 (+9,76%) e RBOP11 (+6,91%), respectivamente dos segmentos de Shoppings, Multicategoria e Outros. 
 
-Em pesquisa, o segmento "Multicategoria" para o ATCR11 ocorre por conta do mesmo possuir uma carteira diversificada entre vários segmentos nomeados ao mesmo tempo (ex.: parte em shoppings, parte em lajes, parte em logística). Por outro lado o RBOP11 foi identificado como do segmento de Lajes Corporativas. O período foi marcado por queda da Selic (-1,0 p.p.) e desaceleração do IPCA (-0,21 p.p.).
+Em pesquisa, o segmento "Multicategoria" para o ATCR11 ocorre por este possuir uma carteira diversificada entre vários segmentos nomeados ao mesmo tempo (ex.: parte em shoppings, parte em lajes, parte em logística). Por outro lado, o RBOP11 foi identificado como do segmento de Lajes Corporativas. O período foi marcado por queda da Selic (-1,0 p.p.) e desaceleração do IPCA (-0,21 p.p.).
 
 Esse resultado encontrado é consistente com o que foi identificado na pergunta anterior, a teoria de que juros menores valorizam ativos mais relacionados a imóveis físicos. No entanto, apesar do crescimento em patrimônio a maioria dos fundos perdeu cotistas, indicando que outros fatores também influenciam na confiança do investidor.
 
@@ -236,7 +236,7 @@ Esse resultado encontrado é consistente com o que foi identificado na pergunta 
 
 ### 5. _Além da SELIC e do IPCA, existe relação entre crédito imobiliário e crescimento do mercado de FIIs?_ (Seção **4.3.5**)
 
-Para essa análise o crédito imobiliãrio foi considerado como uma consolidação dos recursos em títulos de renda fixa lastreados em crédito imobiliário (CRI, CRA, Letras Hipotecárias, LCI, LCA e LIG) de cada FII nos resultados mensais.
+Para essa análise, o crédito imobiliário foi considerado como uma consolidação dos recursos em títulos de renda fixa lastreados em crédito imobiliário (CRI, CRA, Letras Hipotecárias, LCI, LCA e LIG) de cada FII nos resultados mensais.
 
 A correlação encontrada entre o patrimônio líquido total do mercado de FIIs e o volume total de crédito imobiliário foi de 0,9887, uma correlação forte e superior à Selic (0,20) e ao IPCA (-0,15).
 
@@ -254,11 +254,11 @@ Quando ambas estão altas, o crescimento é positivo mas ~6,7x menor (+101.734).
 
 ### Perguntas adicionais (Seção **4.3.7**)
 
-Durante a análise das perguntas anteriores e dos dados disponíveis, sugiram três perguntas durante o desenvolvimento que foram investigadas após obtenção das respostas das questões de negócio principais detalhadas anteriormente.: 
+Durante a análise das perguntas anteriores e dos dados disponíveis, surgiram três perguntas durante o desenvolvimento, investigadas após a obtenção das respostas das questões de negócio principais detalhadas anteriormente: 
 
 * a) Como os tipos de gestão (Ativa, Passiva, Definida) afetam dividend yield e rentabilidade em cenários de Selic alta/baixa (Seção **4.3.7.1**)
 
-  O objetivo foi avaliar para além do segmento de atuação o modelo de gestão dos FIIs. O resultado demonstrou que a gestão ativa é relevante positivamente. fundos de gestão ativa tendem a ter comportamento mais dinâmico frente a mudanças de cenário macroeconômico (podem realocar a carteira em resposta a juros altos, por exemplo), enquanto fundos de gestão passiva têm a composição travada por regulamento
+  O objetivo foi avaliar para além do segmento de atuação o modelo de gestão dos FIIs. O resultado demonstrou que a gestão ativa é positivamente relevante: fundos de gestão ativa tendem a ter comportamento mais dinâmico frente a mudanças de cenário macroeconômico (podem realocar a carteira em resposta a juros altos, por exemplo), enquanto fundos de gestão passiva têm a composição travada por regulamento.
 
   ![image_1790217526989.png](./img/image_1790217526989.png "image_1790217526989.png")
 
@@ -268,13 +268,13 @@ Durante a análise das perguntas anteriores e dos dados disponíveis, sugiram tr
 
   ![image_1790217808741.png](./img/image_1790217808741.png "image_1790217808741.png")
 
-  inicialmente os anos de 2022 e 2024 chamam atenção com altíssima concentração. Assim, levantou-se uma questão importante sobre se essa concentração esta refletindo anos com poucos fundos reportando dados.
+  Inicialmente, os anos de 2022 e 2024 chamam atenção pela altíssima concentração. Assim, levantou-se uma questão importante: essa concentração estaria refletindo anos com poucos fundos reportando dados?
 
   ![image_1790217947739.png](./img/image_1790217947739.png "image_1790217947739.png")
 
   A apuração revelou que o ano de 2022 teve apenas 4 fundos únicos e 2024 teve apenas 37 fundos. Já os anos com centenas de fundos (2021, 2025, 2026) mostram concentração naturalmente baixa (3–8%). 
   
-  Portanto, para essa pergunta, o conjunto atual de dados não é suficiente para responder uma vez que não reflete uma tendência real de concentração do mercado por falta de uma distribuição/padronização mais equivalente de registros de fundos por mês entre os anos.
+  Portanto, para essa pergunta, o conjunto atual de dados não é suficiente para respondê-la, uma vez que não reflete uma tendência real de concentração do mercado por falta de uma distribuição/padronização mais equivalente de registros de fundos por mês entre os anos.
 
 * c) Se o efeito da Selic/IPCA no curto prazo foi fraco, como é esse comportamento no longo prazo? (Seção **4.3.7.3**)
 
@@ -292,12 +292,13 @@ Durante a análise das perguntas anteriores e dos dados disponíveis, sugiram tr
 
 > As perguntas formuladas no início do trabalho foram respondidas. A primeira pergunta — se o mercado é mais afetado pela SELIC ou pelo IPCA — foi respondida com clareza: a SELIC tem maior influência, embora ambas sejam fracas no curto prazo. A segunda pergunta — se o mercado cresce ou decresce com aumentos nessas taxas — revelou que não há efeito imediato sobre o número de cotistas, mas o efeito defasado é relevante. A terceira, sobre segmentos que atraem investidores em cenários de alta SELIC, identificou os segmentos Híbrido e de Títulos como principais beneficiados. A quarta, sobre os fundos que mais cresceram, mostrou que o crescimento de patrimônio ocorreu em um cenário de queda da SELIC, consistente com a teoria, mas com perda de cotistas. A quinta pergunta trouxe o achado mais expressivo: a correlação fortíssima (0,9887) entre crédito imobiliário e patrimônio do mercado de FIIs. A sexta pergunta confirmou que os FIIs de Papéis atraem investidores quando a SELIC está alta, com efeito atenuado pelo IPCA. Adicionalmente a estrutura desenvolvida também apoiou a análise de perguntas que surgiram após as respostas das questões inicialmente planejadas, reforçando a qualidade e preparo da modelagem dimensional e agregações para lidar com novas perguntas.
 
-> Durante o desenvolvimento do projeto, alguns aprendizados foram obtidos. A análise exploratória revelou que o impacto das variáveis macroeconômicas sobre o mercado de FIIs não é imediato, exigindo a construção de uma análise de defasagem (lags de 1, 3 e 6 meses) para capturar o efeito real. A etapa de modelagem mostrou a importância do SCD Tipo 2 na dimensão de fundos, já que fundos mudam de segmento ao longo do tempo, e o uso de chaves substitutas (surrogate keys) foi essencial para garantir a integridade do modelo. A etapa de qualidade de dados evidenciou a necessidade de flaguear registros com valores negativos de patrimônio e cota, que poderiam distorcer agregações.
+> As dificuldades encontradas durante o desenvolvimento do projeto se refletiram em aprendizados obtidos. A análise exploratória revelou que o impacto das variáveis macroeconômicas sobre o mercado de FIIs não é imediato, exigindo a construção de uma análise de defasagem (lags de 1, 3 e 6 meses) para capturar o efeito real. A etapa de modelagem mostrou a importância do SCD Tipo 2 na dimensão de fundos, já que fundos mudam de segmento ao longo do tempo, e o uso de chaves substitutas (surrogate keys) foi essencial para garantir a integridade do modelo. A etapa de qualidade de dados evidenciou a necessidade de flaguear registros com valores negativos de patrimônio e cota, que poderiam distorcer agregações.
 
-> Apesar dos resultados positivos, algumas limitações e abordagens devem ser consideradas. O recorte metodológico limitou a análise aos FIIs negociados na B3 (581 fundos), representando apenas 35.5% dos 1.635 fundos cadastrados na CVM, o que excluiu fundos não listados em bolsa. As correlações diretas entre SELIC/IPCA e o mercado de FIIs no mês a mês foram fracas, sugerindo que a relação é multifatorial e não se captura completamente com apenas duas variáveis macroeconômicas. Ac onsolidação dos recursos em títulos de renda fixa lastreados em crédito imobiliário (CRI, CRA, Letras Hipotecárias, LCI, LCA e LIG) como indicador 
+> Apesar dos resultados positivos, algumas limitações e abordagens devem ser consideradas. O recorte metodológico limitou a análise aos FIIs negociados na B3 (581 fundos), representando apenas 35.5% dos 1.635 fundos cadastrados na CVM, o que excluiu fundos não listados em bolsa. As correlações diretas entre SELIC/IPCA e o mercado de FIIs no mês a mês foram fracas, sugerindo que a relação é multifatorial e não se captura completamente com apenas duas variáveis macroeconômicas. A consolidação dos recursos em títulos de renda fixa lastreados em crédito imobiliário (CRI, CRA, Letras Hipotecárias, LCI, LCA e LIG) como indicador de exposição ao setor imobiliário é uma aproximação importante, mas ainda indireta, e não captura a totalidade dos fatores que influenciam o mercado de FIIs. 
 
 ## Trabalhos Futuros:
 * Expandir fontes de dados: incorporar o CDI, a taxa de câmbio (USD/BRL) e índices imobiliários (como o IFNC da B3) para enriquecer a análise multivariada.
 * Ampliar cobertura: incluir FIIs não negociados na B3 ou explorar dados de fundos imobiliários internacionais (REITs) para análise comparativa.
 * Análise de dados de cotação: integrar preços de negociação dos FIIs (candles diários da B3) para correlacionar não apenas o patrimônio, mas também o comportamento de mercado (preço × valor patrimonial — P/VP).
-
+* Modelagem preditiva (séries temporais)
+* Construção de dashboard interativo
